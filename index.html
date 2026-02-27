@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magna Production Dashboard</title>
+    <style>
+        :root {
+            /* Magna International Brand Colors */
+            --magna-red: #da291c;
+            --magna-black: #000000;
+            --magna-dark-gray: #333333;
+            --magna-light-gray: #f4f5f7;
+            
+            /* Status Colors */
+            --status-good: #2e7d32;
+            --status-warning: #ed6c02;
+            --status-critical: #d32f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--magna-light-gray);
+            padding: 16px;
+            color: var(--magna-dark-gray);
+        }
+
+        .dashboard-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border-top: 6px solid var(--magna-red);
+        }
+
+        /* Header */
+        .header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--magna-black);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: var(--magna-red);
+        }
+
+        .line-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--status-good);
+            background: rgba(46, 125, 50, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--status-good);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #eeeeee;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .metric-title {
+            font-size: 0.85rem;
+            color: #666666;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--magna-black);
+        }
+
+        .metric-target {
+            font-size: 0.75rem;
+            color: #888888;
+        }
+
+        .good-trend { color: var(--status-good); }
+        .bad-trend { color: var(--status-critical); }
+
+        /* Progress Section */
+        .progress-section {
+            padding: 20px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background-color: #eeeeee;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--magna-red);
+            width: 82%; /* Simulating current progress */
+            transition: width 0.5s ease;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 12px 20px;
+            background: var(--magna-black);
+            color: #ffffff;
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 125, 50, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 400px) {
+            .metrics-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <div class="header">
+            <div class="brand">
+                <h1>Magna<span>Int.</span></h1>
+            </div>
+            <div class="line-status">
+                <div class="status-dot"></div>
+                Line 4 - Stamping: RUNNING
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Units Produced</div>
+                <div class="metric-value">1,204</div>
+                <div class="metric-target">Target: 1,450 <span class="good-trend">(On Track)</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">OEE</div>
+                <div class="metric-value">82.4%</div>
+                <div class="metric-target">Target: 80.0% <span class="good-trend">▲ 2.4%</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">First Pass Yield</div>
+                <div class="metric-value">98.9%</div>
+                <div class="metric-target">Target: 99.0% <span class="bad-trend">▼ 0.1%</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">Shift Downtime</div>
+                <div class="metric-value">14 <span style="font-size: 1rem;">min</span></div>
+                <div class="metric-target">Allowed: 30 min</div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <span>Shift Progress (A-Shift)</span>
+                <span>82% Complete</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span id="timestamp"></span>
+            <span>Plant: Aurora 02</span>
+        </div>
+    </div>
+
+    <script>
+        // Self-contained script to keep the timestamp updated
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateString = now.toLocaleDateString();
+            document.getElementById('timestamp').textContent = `Live Data | Updated: ${dateString} ${timeString}`;
+        }
+        
+        // Update immediately, then every second
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+
+</body>
+</html>
